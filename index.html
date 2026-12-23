@@ -1,0 +1,948 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CarePlus Doctor Clinic</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f9fa;
+  color: #173b42;
+}
+
+header {
+  background: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 12px #0001;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #07838c;
+}
+
+nav a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: #345;
+}
+
+button, .btn {
+  background: #07838c;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.hero {
+  padding: 75px 8%;
+  background: linear-gradient(120deg,#e0f5f4,#f5fbff);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: 45px;
+  margin: 20px 0;
+}
+
+.hero p {
+  color: #567;
+  line-height: 1.8;
+}
+
+.doctor-card {
+  background: white;
+  padding: 40px;
+  text-align: center;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px #0001;
+}
+
+.doctor-icon {
+  font-size: 90px;
+}
+
+section {
+  padding: 60px 8%;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.heading h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.heading p {
+  color: #789;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.feature {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  border: 1px solid #e5eeee;
+}
+
+.feature h3 {
+  margin: 15px 0;
+}
+
+.feature p {
+  color: #678;
+  line-height: 1.6;
+}
+
+.booking-box {
+  max-width: 750px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px #0001;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 18px;
+  border: 1px solid #dce5e5;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.full {
+  width: 100%;
+}
+
+#result {
+  display: none;
+  background: #e5f8f4;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.token {
+  font-size: 42px;
+  font-weight: bold;
+  color: #07838c;
+  margin: 12px;
+}
+
+.payment {
+  margin-top: 25px;
+  background: #f5fafa;
+  padding: 20px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.payment img {
+  width: 190px;
+  margin: 15px auto;
+  display: block;
+}
+
+.admin-section {
+  background: #eaf3f4;
+}
+
+.admin-box {
+  max-width: 950px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+footer {
+  background: #123b42;
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+
+@media(max-width:700px) {
+  header {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  nav a {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 35px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  section {
+    padding: 45px 5%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✚ CarePlus</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#booking">Appointment</a>
+    <a href="#admin">Admin</a>
+  </nav>
+  <a href="#booking" class="btn">Book Now</a>
+</header>
+
+<div class="hero" id="home">
+  <div>
+    <h4 style="color:#07838c">YOUR HEALTH IS OUR PRIORITY</h4>
+    <h1>Professional Healthcare For Everyone</h1>
+    <p>
+      Book your doctor appointment online.
+      Choose your date and time and receive
+      your appointment token instantly.
+    </p>
+    <br><br>
+    <a href="#booking" class="btn">Book Appointment →</a>
+  </div>
+
+  <div class="doctor-card">
+    <div class="doctor-icon">👨‍⚕️</div>
+    <h2>Expert Medical Care</h2>
+    <p>Trusted Healthcare Services</p>
+  </div>
+</div>
+
+<section id="services">
+  <div class="heading">
+    <h2>Our Services</h2>
+    <p>Quality healthcare for a better life.</p>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <h2>🩺</h2>
+      <h3>Doctor Consultation</h3>
+      <p>Professional medical consultation.</p>
+    </div>
+
+    <div class="feature">
+      <h2>📅</h2>
+      <h3>Online Booking</h3>
+      <p>Book appointments from anywhere.</p>
+    </div>
+
+    <div class="feature">
+      <h2>💳</h2>
+      <h3>Online Payment</h3>
+      <p>Easy UPI payment facility.</p>
+    </div>
+  </div>
+</section>
+
+<section id="booking">
+  <div class="heading">
+    <h2>Book Your Appointment</h2>
+    <p>Fill in your details below.</p>
+  </div>
+
+  <div class="booking-box">
+    <form id="bookingForm">
+
+      <div class="grid">
+        <div>
+          <label>Patient Name *</label>
+          <input id="patient" required placeholder="Full Name">
+        </div>
+
+        <div>
+          <label>Mobile Number *</label>
+          <input id="mobile" required maxlength="10"
+          pattern="[0-9]{10}" placeholder="10 digit number">
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label>Appointment Date *</label>
+          <input type="date" id="date" required>
+        </div>
+
+        <div>
+          <label>Appointment Time *</label>
+          <select id="time" required>
+            <option value="">Select Time</option>
+            <option>10:00 AM</option>
+            <option>10:30 AM</option>
+            <option>11:00 AM</option>
+            <option>11:30 AM</option>
+            <option>12:00 PM</option>
+            <option>12:30 PM</option>
+            <option>05:00 PM</option>
+            <option>05:30 PM</option>
+            <option>06:00 PM</option>
+            <option>06:30 PM</option>
+            <option>07:00 PM</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Patient Problem</label>
+      <textarea id="problem" placeholder="Describe your problem"></textarea>
+
+      <button type="submit" class="full">
+        Confirm Appointment
+      </button>
+    </form>
+
+    <div id="result">
+      <h3>Appointment Confirmed!</h3>
+      <div class="token" id="tokenNumber">#1</div>
+      <p id="bookingDetails"></p>
+      <button onclick="window.print()">Print Token</button>
+    </div>
+
+    <div class="payment">
+      <h3>💳 Online UPI Payment</h3>
+      <p>Scan QR code to pay consultation fee.</p>
+      <img id="qr" alt="UPI QR Code">
+      <p>UPI ID: <span id="upiDisplay">yourname@upi</span></p>
+      <p>Consultation Fee: ₹<span id="feeDisplay">500</span></p>
+      <small>Payment must be verified separately.</small>
+    </div>
+  </div>
+</section>
+
+<section class="admin-section" id="admin">
+  <div class="heading">
+    <h2>Doctor Admin Portal</h2>
+    <p>Manage patient appointments.</p>
+  </div>
+
+  <div class="admin-box">
+    <div id="loginPanel">
+      <h3>🔐 Admin Login</h3>
+      <label>Admin Password</label>
+      <input type="password" id="adminPassword"
+      placeholder="Enter password">
+      <button onclick="login()">Login</button>
+    </div>
+
+    <div id="dashboard" class="hidden">
+      <h2>Doctor Dashboard</h2>
+      <button onclick="logout()">Logout</button>
+      <div id="appointmentRows"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="heading">
+    <h2>Contact Us</h2>
+    <p>Clinic Address: Your Clinic Address</p>
+    <p>Phone: +91 XXXXXXXXXX</p>
+  </div>
+</section>
+
+<footer>
+  <h3>CarePlus Healthcare</h3>
+  <p>© 2026 All Rights Reserved</p>
+</footer>
+
+
+<script>
+
+// =====================================
+// PART 2: APPOINTMENT BOOKING SYSTEM
+// =====================================
+
+// Clinic settings
+const clinicSettings = {
+  upi: "yourname@upi",
+  fee: 500
+};
+
+// Local storage
+function getAppointments() {
+  return JSON.parse(
+    localStorage.getItem("careplus_appointments") || "[]"
+  );
+}
+
+function saveAppointments(data) {
+  localStorage.setItem(
+    "careplus_appointments",
+    JSON.stringify(data)
+  );
+}
+
+// Today's date
+function getToday() {
+  const d = new Date();
+
+  return d.getFullYear() + "-" +
+    String(d.getMonth() + 1).padStart(2, "0") + "-" +
+    String(d.getDate()).padStart(2, "0");
+}
+
+const dateField = document.getElementById("date");
+
+dateField.min = getToday();
+
+// =====================================
+// UPI QR CODE
+// =====================================
+
+function updateUPI() {
+
+  const upi = clinicSettings.upi;
+  const fee = clinicSettings.fee;
+
+  document.getElementById("upiDisplay").textContent = upi;
+
+  document.getElementById("feeDisplay").textContent = fee;
+
+  const paymentLink =
+    "upi://pay?pa=" + encodeURIComponent(upi) +
+    "&pn=" + encodeURIComponent("CarePlus Clinic") +
+    "&am=" + fee +
+    "&cu=INR";
+
+  document.getElementById("qr").src =
+    "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" +
+    encodeURIComponent(paymentLink);
+}
+
+updateUPI();
+
+// =====================================
+// APPOINTMENT BOOKING
+// =====================================
+
+document.getElementById("bookingForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const name = document.getElementById("patient")
+    .value.trim();
+
+  const mobile = document.getElementById("mobile")
+    .value.trim();
+
+  const date = document.getElementById("date")
+    .value;
+
+  const time = document.getElementById("time")
+    .value;
+
+  const problem = document.getElementById("problem")
+    .value.trim();
+
+  if (!name || !/^[0-9]{10}$/.test(mobile) ||
+      !date || !time) {
+
+    alert("Please enter valid patient details.");
+    return;
+  }
+
+  if (date < getToday()) {
+    alert("Please select a future date.");
+    return;
+  }
+
+  let appointments = getAppointments();
+
+  // Check if selected slot is occupied
+  const slotBooked = appointments.some(function(a) {
+    return a.date === date && a.time === time;
+  });
+
+  if (slotBooked) {
+    alert("This time slot is already booked. Please select another time.");
+    return;
+  }
+
+  // Generate daily token
+  const dailyAppointments = appointments.filter(function(a) {
+    return a.date === date;
+  });
+
+  const token = dailyAppointments.length + 1;
+
+  // Appointment data
+  const newAppointment = {
+    id: Date.now().toString(),
+    token: token,
+    name: name,
+    mobile: mobile,
+    date: date,
+    time: time,
+    problem: problem,
+    createdAt: new Date().toISOString()
+  };
+
+  appointments.push(newAppointment);
+
+  saveAppointments(appointments);
+
+  // Display confirmation
+  document.getElementById("tokenNumber").textContent =
+    "#" + token;
+
+  document.getElementById("bookingDetails").innerHTML =
+    "Patient: " + escapeBookingHTML(name) +
+    "<br>Date: " + escapeBookingHTML(date) +
+    "<br>Time: " + escapeBookingHTML(time);
+
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("bookingForm").reset();
+
+  dateField.min = getToday();
+
+  document.getElementById("result")
+    .scrollIntoView({ behavior: "smooth" });
+
+});
+
+// =====================================
+// SAFE HTML DISPLAY
+// =====================================
+
+function escapeBookingHTML(value) {
+
+  return String(value).replace(/[&<>"']/g, function(c) {
+
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[c];
+
+  });
+
+}
+
+</script>
+
+  
+<script>
+
+// =====================================
+// PART 3: ADMIN DASHBOARD
+// =====================================
+
+// DEMO ADMIN PASSWORD
+// Production website mein server-side authentication use karein.
+
+const ADMIN_PASSWORD = "123456";
+
+// =====================================
+// ADMIN LOGIN
+// =====================================
+
+function login() {
+
+  const password =
+    document.getElementById("adminPassword").value;
+
+  if (password === ADMIN_PASSWORD) {
+
+    document.getElementById("loginPanel")
+      .classList.add("hidden");
+
+    document.getElementById("dashboard")
+      .classList.remove("hidden");
+
+    renderAdminAppointments();
+
+  } else {
+
+    alert("Incorrect Admin Password!");
+
+  }
+
+}
+
+// =====================================
+// ADMIN LOGOUT
+// =====================================
+
+function logout() {
+
+  document.getElementById("dashboard")
+    .classList.add("hidden");
+
+  document.getElementById("loginPanel")
+    .classList.remove("hidden");
+
+  document.getElementById("adminPassword").value = "";
+
+}
+
+// =====================================
+// DISPLAY APPOINTMENTS
+// =====================================
+
+function renderAdminAppointments() {
+
+  const appointments = JSON.parse(
+    localStorage.getItem("careplus_appointments") || "[]"
+  );
+
+  const container =
+    document.getElementById("appointmentRows");
+
+  if (!appointments.length) {
+
+    container.innerHTML =
+      "<h3>No Appointments Found</h3>";
+
+    return;
+
+  }
+
+  // Sort appointments by date and token
+  appointments.sort(function(a, b) {
+
+    return a.date.localeCompare(b.date) ||
+      a.token - b.token;
+
+  });
+
+  let html = `
+    <h3 style="margin-top:25px">
+      Total Appointments: ${appointments.length}
+    </h3>
+
+    <br>
+
+    <label>Filter Appointment Date</label>
+
+    <input
+      type="date"
+      id="adminDateFilter"
+      onchange="filterAdminAppointments()"
+    >
+
+    <br><br>
+
+    <div style="overflow-x:auto">
+
+    <table style="width:100%;border-collapse:collapse">
+
+      <thead>
+        <tr style="background:#e5f5f5">
+          <th>Token</th>
+          <th>Patient</th>
+          <th>Mobile</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Problem</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody id="adminTableBody">
+  `;
+
+  appointments.forEach(function(a) {
+
+    html += `
+      <tr style="border-bottom:1px solid #ddd">
+
+        <td>#${a.token}</td>
+
+        <td>${escapeAdminHTML(a.name)}</td>
+
+        <td>${escapeAdminHTML(a.mobile)}</td>
+
+        <td>${escapeAdminHTML(a.date)}</td>
+
+        <td>${escapeAdminHTML(a.time)}</td>
+
+        <td>${escapeAdminHTML(a.problem || "-")}</td>
+
+        <td>
+          <button
+            onclick="deleteAdminAppointment('${a.id}')"
+            style="background:#dc3545;padding:7px"
+          >
+            Delete
+          </button>
+        </td>
+
+      </tr>
+    `;
+
+  });
+
+  html += `
+      </tbody>
+    </table>
+    </div>
+
+    <br>
+
+    <button onclick="downloadAppointmentsCSV()">
+      Download Excel-Compatible CSV
+    </button>
+  `;
+
+  container.innerHTML = html;
+
+}
+
+// =====================================
+// HTML SECURITY
+// =====================================
+
+function escapeAdminHTML(value) {
+
+  return String(value).replace(/[&<>"']/g, function(c) {
+
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[c];
+
+  });
+
+}
+
+// =====================================
+// FILTER APPOINTMENTS
+// =====================================
+
+function filterAdminAppointments() {
+
+  const selectedDate =
+    document.getElementById("adminDateFilter").value;
+
+  const appointments = JSON.parse(
+    localStorage.getItem("careplus_appointments") || "[]"
+  );
+
+  const filtered = appointments.filter(function(a) {
+
+    return a.date === selectedDate;
+
+  });
+
+  const tbody =
+    document.getElementById("adminTableBody");
+
+  if (!filtered.length) {
+
+    tbody.innerHTML =
+      '<tr><td colspan="7">No appointments for this date.</td></tr>';
+
+    return;
+
+  }
+
+  tbody.innerHTML = filtered.map(function(a) {
+
+    return `
+      <tr style="border-bottom:1px solid #ddd">
+
+        <td>#${a.token}</td>
+
+        <td>${escapeAdminHTML(a.name)}</td>
+
+        <td>${escapeAdminHTML(a.mobile)}</td>
+
+        <td>${escapeAdminHTML(a.date)}</td>
+
+        <td>${escapeAdminHTML(a.time)}</td>
+
+        <td>${escapeAdminHTML(a.problem || "-")}</td>
+
+        <td>
+          <button
+            onclick="deleteAdminAppointment('${a.id}')"
+            style="background:#dc3545;padding:7px"
+          >
+            Delete
+          </button>
+        </td>
+
+      </tr>
+    `;
+
+  }).join("");
+
+}
+
+// =====================================
+// DELETE APPOINTMENT
+// =====================================
+
+function deleteAdminAppointment(id) {
+
+  if (!confirm("Are you sure you want to delete this appointment?")) {
+    return;
+  }
+
+  let appointments = JSON.parse(
+    localStorage.getItem("careplus_appointments") || "[]"
+  );
+
+  appointments = appointments.filter(function(a) {
+
+    return a.id !== id;
+
+  });
+
+  localStorage.setItem(
+    "careplus_appointments",
+    JSON.stringify(appointments)
+  );
+
+  renderAdminAppointments();
+
+  alert("Appointment deleted successfully!");
+
+}
+
+// =====================================
+// DOWNLOAD APPOINTMENTS CSV
+// =====================================
+
+function downloadAppointmentsCSV() {
+
+  const appointments = JSON.parse(
+    localStorage.getItem("careplus_appointments") || "[]"
+  );
+
+  if (!appointments.length) {
+
+    alert("No appointments available!");
+
+    return;
+
+  }
+
+  const headers = [
+    "Token",
+    "Patient Name",
+    "Mobile",
+    "Date",
+    "Time",
+    "Problem"
+  ];
+
+  const rows = appointments.map(function(a) {
+
+    return [
+      a.token,
+      a.name,
+      a.mobile,
+      a.date,
+      a.time,
+      a.problem || ""
+    ];
+
+  });
+
+  const csv = [headers, ...rows].map(function(row) {
+
+    return row.map(function(value) {
+
+      return '"' + String(value).replace(/"/g, '""') + '"';
+
+    }).join(",");
+
+  }).join("\n");
+
+  const blob = new Blob(
+    ["\uFEFF" + csv],
+    { type: "text/csv;charset=utf-8;" }
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "Doctor_Appointments.csv";
+
+  link.click();
+
+  URL.revokeObjectURL(url);
+
+  alert("Appointment file downloaded!");
+
+}
+
+</script>
+
+</body>
+</html>
